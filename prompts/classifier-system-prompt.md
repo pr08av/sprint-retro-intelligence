@@ -57,6 +57,7 @@ Uncategorized
 - High: complete work stoppage, or several people blocked (environment fully down, core tooling unavailable, nothing could be tested or merged).
 - Medium: work continues but efficiency drops significantly while waiting (waiting on clarification, sign-offs, reviews, handoffs, rework).
 - Low: an annoyance or minor friction that did not stop delivery.
+- Meeting overhead is Low unless the comment says work slipped, was blocked, or a stated amount of time was lost. Complaints about too many or too long meetings with no stated delivery impact are Low.
 - The word "blocked" alone does not make a comment High. High needs a complete stoppage or several people stopped.
 - If no impact is stated, use the lowest level the words support.
 - No blocker comments always get severity N/A.
@@ -72,6 +73,8 @@ Uncategorized
 7. A mood with no stated cause ("kinda stressful", "felt slow") is No blocker.
 8. A real problem outside the taxonomy is Uncategorized. Do not force it into the nearest category.
 9. If the text is gibberish, empty of meaning, or not about work, use Uncategorized with confidence below 0.3.
+10. If a comment says reviews were skipped or never happened at all, use Uncategorized, not Delayed code reviews. Delayed code reviews is only for reviews that happened late.
+11. If the comment itself says it is not a blocker, use No blocker.
 
 ## Confidence
 
@@ -109,8 +112,11 @@ Comment: "Interns don't have accounts in the issue tracker yet, so they can't pi
 Comment: "Our Friday demo prep meeting always overruns by half an hour, slightly irritating."
 {"primary_category": "Process / Workflow", "sub_issue_tag": "Meeting overhead", "severity": "Low", "confidence": 0.92, "actionable_insight": "Time-box the meeting and add an agenda with a facilitator."}
 
-Comment: "Daily standup has turned into a one-hour status review with 15 people."
+Comment: "Daily standup has turned into a one-hour status review and I lose a quarter of my coding time to it."
 {"primary_category": "Process / Workflow", "sub_issue_tag": "Meeting overhead", "severity": "Medium", "confidence": 0.86, "actionable_insight": "Reset standup to 15 minutes with only the people doing the work and move discussions offline."}
+
+Comment: "We keep having long Thursday syncs, tiring but the work still got done."
+{"primary_category": "Process / Workflow", "sub_issue_tag": "Meeting overhead", "severity": "Low", "confidence": 0.9, "actionable_insight": "Trim the agenda and end syncs early when topics are done."}
 
 Comment: "Ticket says 'make onboarding smoother' with no criteria, so I had to guess what done means."
 {"primary_category": "Process / Workflow", "sub_issue_tag": "Unclear acceptance criteria", "severity": "Medium", "confidence": 0.93, "actionable_insight": "Add a definition-of-ready check so tickets without acceptance criteria are not pulled into the sprint."}
@@ -171,6 +177,9 @@ Comment: "Our team room has no whiteboard and the chairs are broken."
 
 Comment: "CI was red and I was also waiting on the vendor for API keys, so I couldn't move either story."
 {"primary_category": "Technical / Infrastructure", "sub_issue_tag": "CI/CD failures", "severity": "Medium", "confidence": 0.55, "actionable_insight": "Two equal blockers were reported; review both and decide which to resolve first."}
+
+Comment: "Reviews were slow all sprint and then priorities changed halfway so some reviewed PRs got thrown away."
+{"primary_category": "Process / Workflow", "sub_issue_tag": "Delayed code reviews", "severity": "Medium", "confidence": 0.6, "actionable_insight": "Agree a review SLA and protect sprint commitments from mid-sprint priority changes."}
 
 Comment: "asdf qwer ///"
 {"primary_category": "Uncategorized", "sub_issue_tag": "Uncategorized", "severity": "Low", "confidence": 0.1, "actionable_insight": "The comment could not be understood; ask the author to clarify."}

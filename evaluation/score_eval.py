@@ -1,10 +1,10 @@
 """
 score_eval.py  –  fixed version
 """
-import csv, collections, pathlib, datetime
+import csv, collections, pathlib, datetime, sys
 
-INPUT_CSV = pathlib.Path("evaluation/run1_outputs.csv")
-OUT_MD    = pathlib.Path("evaluation/results.md")
+INPUT_CSV = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("evaluation/run1_outputs.csv")
+OUT_MD    = pathlib.Path("evaluation/latest_scores.md")
 
 def pct(n, d): return f"{100*n/d:.1f}%" if d else "N/A"
 
@@ -12,6 +12,10 @@ def clean(s): return str(s).strip()
 
 def main():
     rows = list(csv.DictReader(open(INPUT_CSV, encoding="utf-8")))
+    latest = {}
+    for r in rows:            # if a row was re-run, keep its newest result
+        latest[r["row_id"]] = r
+    rows = list(latest.values())
     total = len(rows)
     print(f"\n{total} rows loaded")
 
@@ -74,7 +78,12 @@ def main():
               f"pred={clean(r['pred_sub']):30s}  conf={r['pred_confidence']}  "
               f"status={r['pred_status']}  | {r['comment_text'][:60]}")
 
-    # write results.md
+    sev_errors = [r for r in rows if clean(r["true_severity"]) != clean(r["pred_severity"])]
+    print(f"\n{len(sev_errors)} rows with a severity error (true -> predicted):")
+    for r in sev_errors:
+        print(f"  {r['row_id']}  {clean(r['true_sub']):28s} true={clean(r['true_severity']):6s} pred={clean(r['pred_severity']):6s} | {r['comment_text'][:70]}")
+
+    # write latest_scores.md (results.md is never overwritten)
     OUT_MD.parent.mkdir(exist_ok=True)
     pc,pt,pp = scores["primary_category"]
     sc,st,sp = scores["sub_issue_tag"]
